@@ -88,8 +88,8 @@ class FastHadamardLSH
         n(_n), codesize(_codesize), multi_hash(_multi_hash), seed(_seed)
         { 
             // Generate some initial randomness - this is used for building the permutations later
-	  aes_key = Simd::m128_set_epi64x(0xDEADBEAF * _seed + 0xC00010FF, 0x00BAB10C * _seed + 0xBAADA555);
-	  full_seed = Simd::m128_set_epi64x(0xC0DED00D * _seed + 0xBAAAAAAD, 0x000FF1CE * _seed + 0xCAFED00D);
+	  aes_key = Simd::m128_set_epi64x(0xDEADBEAF * uint64_t(_seed) + 0xC00010FF, 0x00BAB10C * uint64_t(_seed) + 0xBAADA555);
+	  full_seed = Simd::m128_set_epi64x(0xC0DED00D * uint64_t(_seed) + 0xBAAAAAAD, 0x000FF1CE * uint64_t(_seed) + 0xCAFED00D);
 	  extra_state = aes_key;
 	  
         // It only makes sense to hash to one or more buckets, so we do this check here
@@ -152,9 +152,9 @@ class ProductLSH
         n(_n), blocks(_blocks), codesize(_codesize), multi_hash(_multi_hash)
         {
         // Set up our permutation randomness    
-            aes_key =   Simd::m128_set_epi64x(0xFACEFEED * _seed + 0xDEAD10CC, 0xFFBADD11 * _seed + 0xDEADBEEF);
+            aes_key =   Simd::m128_set_epi64x(0xFACEFEED * uint64_t(_seed) + 0xDEAD10CC, 0xFFBADD11 * uint64_t(_seed) + 0xDEADBEEF);
 	    extra_state = aes_key;
-	    full_seed = Simd::m128_set_epi64x(0xD0D0FA11 * _seed + 0xD15EA5E5, 0xFEE1DEAD * _seed + 0xB105F00D);
+	    full_seed = Simd::m128_set_epi64x(0xD0D0FA11 * uint64_t(_seed) + 0xD15EA5E5, 0xFEE1DEAD * uint64_t(_seed) + 0xB105F00D);
 	    Simd::SmallVecType prg_state = full_seed;
 
         // Taken is a vector denoting if we've used this position in our permutation before
