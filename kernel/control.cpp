@@ -181,6 +181,12 @@ void Siever::initialize_local(unsigned int ll_, unsigned int l_, unsigned int r_
     assert(l_ >= ll_);
     assert(r_ >= l_);
     assert(full_n >= r_);
+
+    for (unsigned int i = 0; i < ll; ++i)
+    {
+        assert(best_lifts_so_far[i].len == 0);
+    }
+
     // r stays same or increases => keep best lifts
     if (r_ >= r)
     {
@@ -206,11 +212,6 @@ void Siever::initialize_local(unsigned int ll_, unsigned int l_, unsigned int r_
     {
         best_lifts_so_far.clear();
         best_lifts_so_far.resize(l_+1);
-    }
-    
-    for (unsigned int i = 0; i < ll; ++i)
-    {
-        assert(best_lifts_so_far[i].len == 0);
     }
     
     for (unsigned int i = ll; i < ll_; ++i)
@@ -468,14 +469,16 @@ void Siever::set_lift_bounds()
     FT max_so_far = 0.;
     for (size_t i = ll; i <= l; ++i)
     {
+        // l == full_n is a valid (empty) context, but then full_rr[l] does not exist
+        FT const rr_i = (i < full_n) ? full_rr[i] : 0.;
         FT const bli_len = best_lifts_so_far[i].len;
         if (bli_len == 0.)
         {
-            lift_bounds[i] = full_rr[i];
+            lift_bounds[i] = rr_i;
         }
         else
         {
-            lift_bounds[i] = std::min(bli_len, full_rr[i]);
+            lift_bounds[i] = std::min(bli_len, rr_i);
         }
         max_so_far = std::max(max_so_far, lift_bounds[i] );
     }
