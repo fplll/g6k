@@ -177,7 +177,7 @@ def slide_tour(g6k, tracer, blocksize, dim4free_fun=default_dim4free_fun, overla
     
     d = g6k.full_n
     # assuming blocksize | d for now
-    if d - (d/blocksize)*blocksize > 0:
+    if d % blocksize:
         raise ValueError("In slide reduction, the block size must divide the dimension.")
     
     if overlap >= blocksize:
