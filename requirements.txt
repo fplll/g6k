@@ -7,5 +7,6 @@ begins
 pytest
 requests
 scipy
+six
 multiprocessing-logging
 matplotlib
