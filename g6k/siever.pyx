@@ -1562,10 +1562,16 @@ cdef class Siever(object):
         """
 
         lll = LLL.Reduction(self.M)
+        # fplll's LLL expects the GSO of all rows above the block to be up to date,
+        # but insert() can leave them stale
         if not self.params.dual_mode:
+            for i in range(l):
+                self.M.update_gso_row(i, i)
             lll(l, l, r)
         else:
             m = self.full_n
+            for i in range(m-r):
+                self.M.update_gso_row(i, i)
             lll(m-r, m-r, m-l)
 
         self.initialized=False
